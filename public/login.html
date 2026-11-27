@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login — FoodX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="auth-page">
+  <div class="auth-card">
+    <div class="auth-header">
+      <a href="/index.html" class="logo">🍔 Food<span>X</span></a>
+      <h1>Welcome Back</h1>
+      <p>Log in to order your favorite meals</p>
+    </div>
+
+    <div id="loginAlert" class="alert alert-error"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="loginEmail">Email Address</label>
+        <input type="email" id="loginEmail" class="form-control" placeholder="you@example.com" required />
+      </div>
+
+      <div class="form-group">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" class="form-control" placeholder="Enter your password" required />
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block" id="loginBtn">
+        Login
+      </button>
+    </form>
+
+    <div class="auth-footer">
+      New here? <a href="/signup.html">Sign up</a>
+      <br />
+      <a href="/index.html" style="display: inline-block; margin-top: 8px; font-size: 0.85rem; color: #6D4C41;">
+        &larr; Back to Home
+      </a>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

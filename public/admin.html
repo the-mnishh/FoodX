@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — FoodX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="logo">🍔 Food<span>X</span></a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="/index.html">Home</a>
+        <a href="/menu.html">Menu</a>
+        <a href="/cart.html" class="cart-link">
+          <i class="fas fa-shopping-cart"></i> Cart
+          <span class="cart-badge" id="navCartCount">0</span>
+        </a>
+        <a href="/orders.html">Orders</a>
+        <a href="/admin.html" id="navAdminLink" class="active">Admin</a>
+        <span id="navAuthArea">
+          <a href="/login.html" class="btn-nav-primary">Login</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>FoodX Admin Panel 🛠️</h1>
+      <p>Manage menu items and update customer order statuses</p>
+    </div>
+  </section>
+
+  <main class="section" style="padding-top: 0;">
+    <div class="container">
+      <!-- Admin Login Card (shown when not logged in as admin) -->
+      <div id="adminLoginCard" class="panel-card" style="max-width: 440px; margin: 0 auto; display: none;">
+        <h2 style="margin-bottom: 8px;">Admin Login</h2>
+        <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px;">
+          Sign in with your FoodX administrator credentials.
+        </p>
+        <div id="adminLoginAlert" class="alert alert-error"></div>
+        <form id="adminLoginForm">
+          <div class="form-group">
+            <label for="adminEmail">Admin Email</label>
+            <input type="email" id="adminEmail" class="form-control" placeholder="admin@foodx.com" required />
+          </div>
+          <div class="form-group">
+            <label for="adminPassword">Password</label>
+            <input type="password" id="adminPassword" class="form-control" placeholder="Enter admin password" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Login as Admin</button>
+        </form>
+      </div>
+
+      <!-- Admin Dashboard (shown when logged in as admin) -->
+      <div id="adminDashboard" style="display: none;">
+        <div class="admin-tabs">
+          <button class="btn btn-primary" id="tabFoodsBtn">
+            <i class="fas fa-hamburger"></i> Manage Food Items
+          </button>
+          <button class="btn btn-outline" id="tabOrdersBtn">
+            <i class="fas fa-clipboard-list"></i> Manage Orders
+          </button>
+        </div>
+
+        <!-- Tab 1: Manage Food Items -->
+        <div id="adminFoodsTab" class="admin-grid">
+          <div class="panel-card">
+            <h2 id="foodFormTitle" style="margin-bottom: 16px;">Add New Food Item</h2>
+            <div id="foodFormAlert" class="alert"></div>
+
+            <form id="adminFoodForm">
+              <input type="hidden" id="editFoodId" />
+
+              <div class="form-group">
+                <label for="foodName">Food Name</label>
+                <input type="text" id="foodName" class="form-control" placeholder="e.g., Paneer Tikka Pizza" required />
+              </div>
+
+              <div class="form-group">
+                <label for="foodCategory">Category</label>
+                <select id="foodCategory" class="form-control" required>
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="foodPrice">Price (₹)</label>
+                <input type="number" id="foodPrice" class="form-control" min="1" step="0.01" placeholder="249" required />
+              </div>
+
+              <div class="form-group">
+                <label for="foodImage">Image URL</label>
+                <input type="url" id="foodImage" class="form-control" placeholder="https://images.unsplash.com/..." required />
+              </div>
+
+              <div class="form-group">
+                <label for="foodDescription">Description</label>
+                <textarea id="foodDescription" class="form-control" rows="3" placeholder="Short tasty description..." required></textarea>
+              </div>
+
+              <div class="form-group" style="display: flex; gap: 20px; align-items: center;">
+                <label style="display: inline-flex; align-items: center; gap: 6px; margin: 0;">
+                  <input type="checkbox" id="foodIsVeg" checked /> Veg Item
+                </label>
+                <label style="display: inline-flex; align-items: center; gap: 6px; margin: 0;">
+                  <input type="checkbox" id="foodIsAvailable" checked /> Available
+                </label>
+              </div>
+
+              <div style="display: flex; gap: 10px;">
+                <button type="submit" class="btn btn-primary" id="saveFoodBtn">Save Food Item</button>
+                <button type="button" class="btn btn-outline" id="cancelEditBtn" style="display: none;">Cancel</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="panel-card">
+            <h2 style="margin-bottom: 16px;">All Menu Items</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Dish</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminFoodsTableBody">
+                  <!-- Populated dynamically by js/admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Manage Orders -->
+        <div id="adminOrdersTab" style="display: none;">
+          <div class="panel-card">
+            <h2 style="margin-bottom: 16px;">All Customer Orders</h2>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Order ID</th>
+                    <th>Customer</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Payment</th>
+                    <th>Address</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOrdersTableBody">
+                  <!-- Populated dynamically by js/admin.js -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/index.html" class="logo" style="margin-bottom: 10px;">🍔 Food<span>X</span></a>
+          <p>Freshly prepared meals delivered hot and fast to your door.</p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/menu.html">Menu</a></li>
+            <li><a href="/cart.html">Cart</a></li>
+            <li><a href="/orders.html">My Orders</a></li>
+            <li><a href="/admin.html">Admin Panel</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-map-marker-alt"></i> 42 Spice Street, Food City</p>
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> support@foodx.com</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 FoodX Online Food Ordering. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="/js/auth.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

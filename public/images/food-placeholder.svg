@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+  <rect width="800" height="500" fill="#FFE5D4" />
+  <circle cx="400" cy="230" r="110" fill="#FF6B35" opacity="0.2" />
+  <circle cx="400" cy="230" r="75" fill="#FF6B35" opacity="0.35" />
+  <text x="400" y="248" text-anchor="middle" font-family="Arial, sans-serif" font-size="64" fill="#D62828">🍽️</text>
+  <text x="400" y="340" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-size="24" font-weight="600" fill="#3E2723">FoodX Fresh Dish</text>
+</svg>

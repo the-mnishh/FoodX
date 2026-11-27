@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Menu — FoodX</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="/index.html" class="logo">🍔 Food<span>X</span></a>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">
+        <i class="fas fa-bars"></i>
+      </button>
+      <nav class="nav-links" id="navLinks">
+        <a href="/index.html">Home</a>
+        <a href="/menu.html" class="active">Menu</a>
+        <a href="/cart.html" class="cart-link">
+          <i class="fas fa-shopping-cart"></i> Cart
+          <span class="cart-badge" id="navCartCount">0</span>
+        </a>
+        <a href="/orders.html">Orders</a>
+        <a href="/admin.html" id="navAdminLink" style="display: none;">Admin</a>
+        <span id="navAuthArea">
+          <a href="/login.html" class="btn-nav-primary">Login</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-banner">
+    <div class="container">
+      <h1>Explore Our Menu 🍽️</h1>
+      <p>Search dishes, filter by category, or sort by price</p>
+    </div>
+  </section>
+
+  <main class="section" style="padding-top: 0;">
+    <div class="container">
+      <!-- Search and Sort Controls -->
+      <div class="menu-controls">
+        <div class="search-box">
+          <i class="fas fa-search"></i>
+          <input type="text" id="searchInput" placeholder="Search for pizza, biryani, burger..." />
+        </div>
+
+        <select id="sortSelect" class="filter-select" aria-label="Sort food items">
+          <option value="">Sort: Default</option>
+          <option value="price_asc">Price: Low to High</option>
+          <option value="price_desc">Price: High to Low</option>
+        </select>
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="category-chips" id="categoryChips">
+        <button class="chip active" data-category="all">All</button>
+        <button class="chip" data-category="Pizza">🍕 Pizza</button>
+        <button class="chip" data-category="Burger">🍔 Burger</button>
+        <button class="chip" data-category="Biryani">🍛 Biryani</button>
+        <button class="chip" data-category="Chinese">🥡 Chinese</button>
+        <button class="chip" data-category="Desserts">🍰 Desserts</button>
+        <button class="chip" data-category="Drinks">🥤 Drinks</button>
+      </div>
+
+      <!-- Food Items Grid -->
+      <div class="food-grid" id="menuGrid">
+        <!-- Populated dynamically by js/menu.js -->
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/index.html" class="logo" style="margin-bottom: 10px;">🍔 Food<span>X</span></a>
+          <p>Freshly prepared meals delivered hot and fast to your door.</p>
+        </div>
+        <div>
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/menu.html">Menu</a></li>
+            <li><a href="/cart.html">Cart</a></li>
+            <li><a href="/orders.html">My Orders</a></li>
+            <li><a href="/admin.html">Admin Panel</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>Contact Us</h3>
+          <p><i class="fas fa-map-marker-alt"></i> 42 Spice Street, Food City</p>
+          <p><i class="fas fa-phone"></i> +91 98765 43210</p>
+          <p><i class="fas fa-envelope"></i> support@foodx.com</p>
+          <div class="social-links">
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        &copy; 2026 FoodX Online Food Ordering. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast"></div>
+  <script src="/js/auth.js"></script>
+  <script src="/js/menu.js"></script>
+</body>
+</html>
